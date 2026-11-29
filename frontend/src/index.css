@@ -1,0 +1,188 @@
+/* GS Lazer Point - Design System following ui-ux-pro-max-skill */
+/* Theme: White (Background) + Yellow (Gold / Structure) + Green (Laser / Accent) */
+
+:root {
+  --font-main: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit', 'Cinzel', serif;
+  --font-tech: 'Space Grotesk', monospace;
+
+  /* 60% Dominant: Crisp White & Soft Neutral Surfaces */
+  --bg-canvas: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --border-subtle: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  /* 30% Secondary: High-Contrast Dark Slate Typography & Warm Yellow / Gold */
+  --text-primary: #0f172a;    /* High contrast > 14:1 */
+  --text-muted: #475569;      /* High contrast > 7:1 */
+  --text-subtle: #64748b;     /* High contrast > 4.5:1 */
+  --text-inverse: #ffffff;
+
+  /* Warm Yellow & Gold System */
+  --yellow-primary: #f59e0b;
+  --yellow-dark: #d97706;
+  --yellow-deep: #b45309;
+  --yellow-text: #92400e;     /* High contrast on light yellow */
+  --yellow-light: #fef3c7;
+  --yellow-badge-bg: #fffbeb;
+  --yellow-border: rgba(217, 119, 6, 0.28);
+  --yellow-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --yellow-glow: rgba(245, 158, 11, 0.25);
+
+  /* 10% Accent / Focus: Laser Emerald Green */
+  --green-primary: #059669;
+  --green-light: #10b981;
+  --green-dark: #047857;
+  --green-bg: #ecfdf5;
+  --green-text: #065f46;
+  --green-border: rgba(16, 185, 129, 0.3);
+  --green-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --green-glow: rgba(16, 185, 129, 0.3);
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 35px -10px rgba(15, 23, 42, 0.1), 0 10px 15px -8px rgba(15, 23, 42, 0.05);
+  --shadow-green: 0 8px 25px -5px rgba(16, 185, 129, 0.35);
+  --shadow-yellow: 0 8px 25px -5px rgba(245, 158, 11, 0.35);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-main);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+  background-image: 
+    radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 88% 55%, rgba(245, 158, 11, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for Light Theme */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+  border: 2px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--yellow-dark);
+}
+
+/* Selection Color */
+::selection {
+  background: var(--green-light);
+  color: #ffffff;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Typography Utilities */
+.heading-luxury {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  font-weight: 800;
+}
+
+.text-green-accent {
+  color: var(--green-primary);
+  font-weight: 800;
+}
+
+/* Keyframe Animations */
+@keyframes laserSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes beamScan {
+  0% {
+    top: 0%;
+    opacity: 0.7;
+  }
+  50% {
+    top: 95%;
+    opacity: 1;
+  }
+  100% {
+    top: 0%;
+    opacity: 0.7;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Utility Animations */
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
